@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>ALWAFAA INTERNATIONAL - نظام الإدارة</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(145deg, #eef2f9 0%, #e2e8f0 100%);
+      font-family: 'Segoe UI', 'Cairo', 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* حاوية تشبه الموبايل مع لمسة عصرية */
+    .app-mobile {
+      max-width: 550px;
+      width: 100%;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      position: relative;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+    }
+
+    /* الرأس بشعار النص الجديد */
+    .app-header {
+      background: #121212;
+      padding: 22px 24px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(2px);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      background: linear-gradient(135deg, #D4AF37, #F0D86E);
+      width: 44px;
+      height: 44px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #121212;
+      box-shadow: 0 6px 12px -6px rgba(0,0,0,0.3);
+      font-family: monospace;
+    }
+    .logo-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #F5E19B, #D4AF37);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      direction: ltr;
+      font-family: 'Segoe UI', monospace;
+    }
+    .header-sub {
+      background: rgba(212, 175, 55, 0.18);
+      padding: 6px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #D4AF37;
+      backdrop-filter: blur(2px);
+    }
+
+    /* منطقة المحتوى الرئيسية */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 20px 28px;
+      background: #F9FAFE;
+      scrollbar-width: thin;
+    }
+
+    /* أقسام الصفحات */
+    .page {
+      display: none;
+      animation: fadeSlideIn 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .active-page {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* بطاقات احترافية */
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      padding: 20px;
+      margin-bottom: 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1a1a1c;
+      border-right: 5px solid #D4AF37;
+      padding-right: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      letter-spacing: -0.2px;
+    }
+
+    /* عناصر الإدخال */
+    label {
+      font-weight: 600;
+      color: #2d2d30;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      letter-spacing: -0.2px;
+    }
+    input, select, button {
+      font-family: inherit;
+      border-radius: 20px;
+      border: 1.5px solid #E9ECF2;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      width: 100%;
+      background: #ffffff;
+      transition: all 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+    button {
+      background: #1f1f21;
+      color: white;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    button:active { transform: scale(0.97); }
+    button.gold {
+      background: linear-gradient(105deg, #D4AF37, #E9C85D);
+      color: #121212;
+      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+      font-weight: 800;
+    }
+    button.gold-outline {
+      background: transparent;
+      border: 1.5px solid #D4AF37;
+      color: #121212;
+      box-shadow: none;
+    }
+    button.danger {
+      background: #2C1E1A;
+      color: #F9B5A1;
+    }
+    .row-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 16px 0 8px;
+    }
+    /* قائمة البضائع والعمال */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .item-card {
+      background: #FEFEFE;
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #EDF0F5;
+      transition: all 0.15s;
+    }
+    .item-card:hover {
+      background: #FDF9EF;
+      border-color: #D4AF37;
+    }
+    .badge-type {
+      background: #F2F4F8;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #3a3a44;
+    }
+
+    /* حقل إضافة العامل المصمم بشكل محسن (كبطاقة منفصلة داخل الإعدادات) */
+    .add-worker-section {
+      background: #FCFAF5;
+      border-radius: 24px;
+      padding: 8px 4px 4px 4px;
+      margin-top: 12px;
+      border: 1px dashed #D4AF37;
+    }
+    .inline-add {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .inline-add input {
+      flex: 2;
+      min-width: 150px;
+    }
+    .inline-add button {
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    /* قائمة العمال بنمط شيكات عصرية */
+    .workers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 16px 0;
+      padding: 8px 4px;
+    }
+    .worker-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #F2F4FA;
+      padding: 8px 18px;
+      border-radius: 40px;
+      transition: background 0.2s;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .worker-check input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #D4AF37;
+    }
+
+    /* معاينة الحساب */
+    .preview-box {
+      background: #FEF9E6;
+      border-radius: 24px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      border-right: 4px solid #D4AF37;
+      margin: 14px 0;
+      color: #2c2c2e;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    /* جدول العمليات */
+    .operations-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+    .operations-table th {
+      background: #EFF2F9;
+      padding: 12px 5px;
+      color: #1f1f2b;
+      font-weight: 700;
+    }
+    .operations-table td {
+      padding: 10px 5px;
+      border-bottom: 1px solid #EFF0F4;
+    }
+
+    /* شريط سفلي ذهبي/أسود أنيق */
+    .bottom-nav {
+      background: #0E0E10;
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 12px 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: transparent;
+      border: none;
+      color: #8E8E98;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      padding: 8px 14px;
+      border-radius: 32px;
+    }
+    .nav-item.active {
+      color: #D4AF37;
+      background: rgba(212, 175, 55, 0.12);
+      transform: translateY(-2px);
+    }
+    .nav-icon {
+      font-size: 1.7rem;
+      font-weight: 400;
+    }
+
+    /* رسائل توست */
+    .toast-msg {
+      position: fixed;
+      bottom: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #121212;
+      color: #D4AF37;
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 1200;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+      white-space: nowrap;
+      max-width: 85%;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 550px) {
+      .main-content { padding: 16px; }
+      .card { padding: 16px; }
+      .inline-add { flex-direction: column; align-items: stretch; }
+      .inline-add button { width: 100%; }
+    }
+    hr { margin: 10px 0; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; }
+    button.delete-product, button.delete-worker { background: #2C1E1A; width: auto; padding: 5px 14px; border-radius: 30px; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+<div class="app-mobile">
+  <div class="app-header">
+    <div class="logo-area">
+      <div class="logo-text">ALWAFAA INTERNATIONAL</div>
+    </div>
+    <div class="header-sub"> إدارة العمال </div>
+  </div>
+
+  <div class="main-content">
+    <!-- إعدادات -->
+    <div id="settingsPage" class="page">
+      <div class="card">
+        <div class="card-title">📦 أصناف البضاعة</div>
+        <div id="productsListContainer" class="item-list"></div>
+        <div class="card-title" style="margin-top: 8px;">✨ إضافة بضاعة جديدة</div>
+        <div id="addProductForm">
+          <input type="text" id="prodName" placeholder="اسم البضاعة" style="margin-bottom: 12px;">
+          <select id="prodType">
+            <option value="piece">قطعة (عدد)</option>
+            <option value="area">مساحة (متر مربع)</option>
+            <option value="volume">حجم (متر مكعب)</option>
+          </select>
+          <div style="display: flex; gap: 8px; margin: 12px 0;">
+            <input type="number" id="prodLen" placeholder="طول (سم)" step="1">
+            <input type="number" id="prodWidth" placeholder="عرض (سم)" step="1">
+            <input type="number" id="prodHeight" placeholder="ارتفاع (سم)" step="1" value="0">
+          </div>
+          <input type="number" id="prodPrice" placeholder="السعر ($) مثال: 12.5" step="any" style="margin-bottom: 16px;">
+          <button id="addProductBtn" class="gold">➕ إضافة بضاعة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">👨‍🏭 إدارة العمال</div>
+        <div id="workersListContainer" class="item-list"></div>
+        <!-- قسم إضافة العامل المصمم بشكل منفصل وجذاب كما في الصورة -->
+        <div class="add-worker-section">
+          <div class="inline-add" style="padding: 10px 8px;">
+            <input type="text" id="workerNameInput" placeholder="اسم العامل الجديد (مثال: محمد)" style="flex:2;">
+            <button id="addWorkerBtn" class="gold" style="flex:1;">➕ إضافة عامل</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الإنتاج اليومي -->
+    <div id="productionPage" class="page">
+      <div class="card">
+        <div class="card-title">⚙️ تسجيل الإنتاج اليومي</div>
+        <label>📌 اختيار البضاعة</label>
+        <select id="productSelect"></select>
+        <div id="previewArea" class="preview-box">📐 انتظر اختيار البضاعة...</div>
+        <label>🔢 الكمية (عدد القطع / الوحدات)</label>
+        <input type="number" id="quantityInput" value="1" step="1" min="1">
+        
+        <div class="flex-between" style="margin-top: 16px;">
+          <span style="font-weight: 700;">👥 العمال المشاركون</span>
+          <button id="selectAllWorkersBtn" class="gold-outline" style="width: auto; padding: 6px 14px;">☑️ تحديد الكل</button>
+        </div>
+        <div id="workersChecklist" class="workers-grid"></div>
+        
+        <button id="registerProductionBtn" class="gold" style="margin: 20px 0 12px;">💾 تسجيل العملية</button>
+        <div id="totalPreview" class="preview-box" style="background:#ECF2F9;">💰 الإجمالي المحسوب: 0.00 $</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📋 آخر العمليات المسجلة</div>
+        <div style="overflow-x: auto; border-radius: 20px;">
+          <table class="operations-table">
+            <thead><tr><th>التاريخ</th><th>البضاعة</th><th>الكمية</th><th>الإجمالي($)</th><th>العمال</th></tr></thead>
+            <tbody id="recentOpsBody"><tr><td colspan="5" style="text-align:center;">لا توجد عمليات بعد</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- التقارير والفواتير -->
+    <div id="reportsPage" class="page">
+      <div class="card">
+        <div class="card-title">📊 التقارير والفواتير</div>
+        <div class="row-buttons">
+          <button id="generateWeeklyBtn" class="gold">📆 فاتورة آخر 7 أيام</button>
+          <button id="printInvoiceBtn" class="gold-outline">🖨️ طباعة الفاتورة</button>
+          <button id="resetRecordsBtn" class="danger">🗑️ تصفير العمليات</button>
+        </div>
+        <div id="reportContainer" style="margin-top: 24px;">
+          <div class="preview-box" style="text-align: center; background: #F2F5FB;">✨ أنشئ فاتورة لعرض الإحصائيات الأسبوعية</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span><span>الإعدادات</span></button>
+    <button class="nav-item" data-page="production"><span class="nav-icon">📦</span><span>الإنتاج</span></button>
+    <button class="nav-item" data-page="reports"><span class="nav-icon">📈</span><span>التقارير</span></button>
+  </div>
+</div>
+
+<script>
+  // تخزين
+  const STORAGE = {
+    products: "wafa_products",
+    workers: "wafa_workers",
+    records: "wafa_production_records"
+  };
+  let products = [], workers = [], productionRecords = [];
+
+  function saveAll() {
+    localStorage.setItem(STORAGE.products, JSON.stringify(products));
+    localStorage.setItem(STORAGE.workers, JSON.stringify(workers));
+    localStorage.setItem(STORAGE.records, JSON.stringify(productionRecords));
+  }
+  function loadData() {
+    const p = localStorage.getItem(STORAGE.products);
+    const w = localStorage.getItem(STORAGE.workers);
+    const r = localStorage.getItem(STORAGE.records);
+    if(p) products = JSON.parse(p);
+    if(w) workers = JSON.parse(w);
+    if(r) productionRecords = JSON.parse(r);
+    if(!products.length) setDefaultProducts();
+    if(!workers.length) setDefaultWorkers();
+    if(productionRecords === null) productionRecords = [];
+  }
+  function setDefaultProducts() {
+    products = [
+      { id: Date.now()+1, name: "بلاط 30×40 سم", type: "area", length_cm: 30, width_cm: 40, height_cm: 0, price: 12 },
+      { id: Date.now()+2, name: "اصفر 20×20×40 سم", type: "volume", length_cm: 20, width_cm: 20, height_cm: 40, price: 110 },
+      { id: Date.now()+3, name: "ابيض (قطعة)", type: "piece", length_cm: 0, width_cm: 0, height_cm: 0, price: 5 }
+    ];
+  }
+  function setDefaultWorkers() {
+    workers = [{ id: Date.now()+100, name: "أحمد" }, { id: Date.now()+101, name: "خالد" }, { id: Date.now()+102, name: "سالم" }];
+  }
+  function cmToM(v) { return v / 100; }
+  function calculateTotal(product, quantity) {
+    if(!product) return 0;
+    if(product.type === "piece") return quantity * product.price;
+    const Lm = cmToM(product.length_cm), Wm = cmToM(product.width_cm);
+    if(product.type === "area") return (Lm * Wm) * quantity * product.price;
+    if(product.type === "volume") {
+      const Hm = cmToM(product.height_cm);
+      return (Lm * Wm * Hm) * quantity * product.price;
+    }
+    return 0;
+  }
+  function getPreviewText(product, quantity) {
+    if(!product) return "اختر بضاعة لعرض التفاصيل";
+    if(product.type === "piece") return `🔸 قطعة: السعر ${product.price} $/قطعة → الإجمالي = ${(quantity*product.price).toFixed(2)} $`;
+    const L=product.length_cm, W=product.width_cm, H=product.height_cm;
+    const Lm=cmToM(L), Wm=cmToM(W);
+    if(product.type === "area") {
+      let areaM2 = (Lm*Wm).toFixed(4);
+      let totalArea = (Lm*Wm*quantity);
+      return `📐 مساحة: (${L}×${W}سم) = ${areaM2} م²/قطعة | السعر ${product.price} $/م² → إجمالي المساحة ${totalArea.toFixed(4)} م² → الإجمالي = ${(totalArea*product.price).toFixed(2)} $`;
+    }
+    if(product.type === "volume") {
+      const Hm=cmToM(H);
+      let volM3=(Lm*Wm*Hm).toFixed(6);
+      let totalVol=(Lm*Wm*Hm*quantity);
+      return `📦 حجم: (${L}×${W}×${H}سم) = ${volM3} م³/قطعة | ${product.price} $/م³ → الحجم الكلي ${totalVol.toFixed(6)} م³ → الإجمالي = ${(totalVol*product.price).toFixed(2)} $`;
+    }
+    return "";
+  }
+
+  // عرض الإعدادات
+  function renderSettings() {
+    const prodContainer = document.getElementById("productsListContainer");
+    prodContainer.innerHTML = "";
+    products.forEach(p => {
+      const typeText = p.type==="piece"?"قطعة":(p.type==="area"?"مساحة":"حجم");
+      const dims = p.type!=="piece"? `${p.length_cm}×${p.width_cm}${p.type==='volume'?`×${p.height_cm}`:''} سم` : "-";
+      const div = document.createElement("div");
+      div.className = "item-card";
+      div.innerHTML = `<div><strong>${p.name}</strong><br><span class="badge-type">${typeText}</span> <span style="font-size:12px">${dims}</span><br>💰 ${p.price} $/${p.type==='piece'?'قطعة':(p.type==='area'?'م²':'م³')}</div>
+      <button class="delete-product" data-id="${p.id}" style="background:#2C1E1A; padding:6px 14px;">🗑️ حذف</button>`;
+      prodContainer.appendChild(div);
+    });
+    document.querySelectorAll(".delete-product").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = parseInt(btn.dataset.id);
+        if(products.length === 1) { showToast("لا يمكن حذف آخر بضاعة!"); return; }
+        if(confirm("حذف دائم للبضاعة؟")) { products = products.filter(p => p.id !== id); saveAll(); renderSettings(); refreshProductionDeps(); showToast("تم الحذف"); }
+      });
+    });
+    const workersContainer = document.getElementById("workersListContainer");
+    workersContainer.innerHTML = "";
+    workers.forEach(w => {
+      const div = document.createElement("div");
+      div.className = "item-card";
+      div.innerHTML = `<span>👤 ${w.name}</span><button class="delete-worker" data-id="${w.id}" style="background:#2C1E1A;">حذف</button>`;
+      workersContainer.appendChild(div);
+    });
+    document.querySelectorAll(".delete-worker").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = parseInt(btn.dataset.id);
+        if(workers.length === 1) { showToast("لا يمكن حذف آخر عامل"); return; }
+        if(confirm("حذف العامل؟")) { workers = workers.filter(w => w.id !== id); saveAll(); renderSettings(); refreshProductionDeps(); showToast("تم الحذف"); }
+      });
+    });
+  }
+
+  document.getElementById("addProductBtn")?.addEventListener("click", () => {
+    const name = document.getElementById("prodName").value.trim();
+    const type = document.getElementById("prodType").value;
+    let length = parseFloat(document.getElementById("prodLen").value) || 0;
+    let width = parseFloat(document.getElementById("prodWidth").value) || 0;
+    let height = parseFloat(document.getElementById("prodHeight").value) || 0;
+    let price = parseFloat(document.getElementById("prodPrice").value);
+    if(!name) return showToast("أدخل اسم البضاعة");
+    if(isNaN(price)||price<=0) return showToast("سعر صالح (>0)");
+    if((type==="area"||type==="volume") && (length<=0||width<=0)) return showToast("الأبعاد مطلوبة");
+    if(type==="volume" && height<=0) return showToast("أدخل الارتفاع");
+    products.push({ id: Date.now(), name, type, length_cm: length, width_cm: width, height_cm: height, price });
+    saveAll(); renderSettings(); refreshProductionDeps(); showToast("✅ تمت الإضافة");
+    document.getElementById("prodName").value=""; document.getElementById("prodPrice").value="";
+    document.getElementById("prodLen").value=""; document.getElementById("prodWidth").value=""; document.getElementById("prodHeight").value="";
+  });
+  document.getElementById("addWorkerBtn")?.addEventListener("click", () => {
+    let wname = document.getElementById("workerNameInput").value.trim();
+    if(!wname) return showToast("أدخل اسم العامل");
+    workers.push({ id: Date.now(), name: wname });
+    saveAll(); renderSettings(); refreshProductionDeps(); showToast(`تم إضافة ${wname}`);
+    document.getElementById("workerNameInput").value = "";
+  });
+
+  // تحديث واجهة الإنتاج
+  function renderProductSelect() {
+    const select = document.getElementById("productSelect");
+    if(!select) return;
+    select.innerHTML = "";
+    products.forEach(p => { select.appendChild(new Option(`${p.name} (${p.type==='piece'?'قطعة':(p.type==='area'?'مساحة':'حجم')})`, p.id)); });
+    if(products.length) updatePreviewAndTotal();
+  }
+  function renderWorkersChecklist() {
+    const div = document.getElementById("workersChecklist");
+    if(!div) return;
+    div.innerHTML = "";
+    workers.forEach(w => {
+      const label = document.createElement("label");
+      label.className = "worker-check";
+      label.innerHTML = `<input type="checkbox" class="worker-checkbox" value="${w.name}" data-id="${w.id}"><span>${w.name}</span>`;
+      div.appendChild(label);
+    });
+  }
+  function getSelectedWorkers() { return Array.from(document.querySelectorAll("#workersChecklist .worker-checkbox:checked")).map(cb => cb.value); }
+  function updatePreviewAndTotal() {
+    const prodId = parseInt(document.getElementById("productSelect")?.value);
+    const product = products.find(p => p.id === prodId);
+    const qty = parseFloat(document.getElementById("quantityInput")?.value) || 1;
+    if(!product) return;
+    const total = calculateTotal(product, qty);
+    document.getElementById("totalPreview").innerHTML = `💰 الإجمالي المحسوب: ${total.toFixed(3)} $`;
+    document.getElementById("previewArea").innerHTML = getPreviewText(product, qty);
+  }
+  function registerProduction() {
+    const prodId = parseInt(document.getElementById("productSelect")?.value);
+    const product = products.find(p => p.id === prodId);
+    if(!product) { showToast("اختر بضاعة"); return; }
+    const qty = parseFloat(document.getElementById("quantityInput")?.value);
+    if(isNaN(qty) || qty <= 0) { showToast("كمية صحيحة"); return; }
+    const selected = getSelectedWorkers();
+    if(selected.length === 0) { showToast("اختر عامل واحد على الأقل"); return; }
+    const totalAmount = calculateTotal(product, qty);
+    const share = totalAmount / selected.length;
+    const workersShares = selected.map(name => ({ name, share }));
+    const today = new Date().toISOString().slice(0,10);
+    productionRecords.unshift({ id: Date.now(), date: today, productName: product.name, quantity: qty, totalAmount, workers: workersShares });
+    saveAll();
+    renderRecentOperations();
+    showToast("✅ تم تسجيل الإنتاج بنجاح");
+    updatePreviewAndTotal();
+  }
+  function renderRecentOperations() {
+    const tbody = document.getElementById("recentOpsBody");
+    if(!tbody) return;
+    if(productionRecords.length === 0) { tbody.innerHTML = "<tr><td colspan='5' style='text-align:center'>لا توجد عمليات</td></tr>"; return; }
+    tbody.innerHTML = "";
+    productionRecords.slice(0, 8).forEach(rec => {
+      const workersList = rec.workers.map(w=>w.name).join(", ");
+      tbody.insertAdjacentHTML("beforeend", `<tr><td>${rec.date}</td><td>${rec.productName}</td><td>${rec.quantity}</td><td>${rec.totalAmount.toFixed(2)}</td><td>${workersList}</td></tr>`);
+    });
+  }
+  function refreshProductionDeps() { renderProductSelect(); renderWorkersChecklist(); updatePreviewAndTotal(); renderRecentOperations(); }
+
+  // التقارير
+  let lastReportHtml = null;
+  function generateWeeklyReport() {
+    const today = new Date();
+    const weekAgo = new Date(); weekAgo.setDate(today.getDate()-7);
+    const weekAgoStr = weekAgo.toISOString().slice(0,10);
+    const filtered = productionRecords.filter(r => r.date >= weekAgoStr);
+    if(filtered.length===0) { document.getElementById("reportContainer").innerHTML = `<div class="preview-box">⚠️ لا توجد عمليات خلال الأسبوع الماضي.</div>`; lastReportHtml=null; return; }
+    const map = new Map();
+    filtered.forEach(rec => {
+      rec.workers.forEach(w => {
+        if(!map.has(w.name)) map.set(w.name, { days: new Set(), totalQty:0, totalWage:0 });
+        let d = map.get(w.name);
+        d.days.add(rec.date);
+        d.totalQty += rec.quantity;
+        d.totalWage += w.share;
+      });
+    });
+    let html = `<table style="width:100%; border-collapse:collapse; text-align:center; font-size:0.85rem;">
+      <thead><tr style="background:#D4AF37; color:#121212;"><th>العامل</th><th>أيام العمل</th><th>إجمالي الإنتاج</th><th>الأجر ($)</th></tr></thead><tbody>`;
+    for(let [name, val] of map.entries()) {
+      html += `<tr><td>${name}</td><td>${val.days.size}</td><td>${val.totalQty.toFixed(2)}</td><td>${val.totalWage.toFixed(2)} $</td></tr>`;
+    }
+    html += `</tbody></table><div style="margin-top:12px;font-size:12px;">🗓️ الفترة: ${weekAgoStr} → ${today.toISOString().slice(0,10)}</div>`;
+    document.getElementById("reportContainer").innerHTML = html;
+    lastReportHtml = html;
+  }
+  function printInvoice() {
+    if(!lastReportHtml) { showToast("يرجى إنشاء الفاتورة أولاً"); return; }
+    const win = window.open("", "_blank");
+    win.document.write(`<html dir="rtl"><head><title>فاتورة ALWAFAA INTERNATIONAL</title><meta charset="UTF-8"><style>
+      body{font-family:'Segoe UI',sans-serif;padding:20px;direction:rtl;} h2{color:#D4AF37;} table{width:100%;border-collapse:collapse;} th,td{border:1px solid #ddd;padding:8px;text-align:center;} th{background:#121212;color:#D4AF37;}
+    </style></head><body><h2>شركة ALWAFAA الدولية - فاتورة الأسبوع</h2>${lastReportHtml}<p>تم التوليد بواسطة النظام</p></body></html>`);
+    win.document.close();
+    win.print();
+  }
+  function resetAllRecords() {
+    if(confirm("⚠️ حذف جميع سجلات الإنتاج بشكل نهائي؟")) {
+      productionRecords = [];
+      saveAll();
+      renderRecentOperations();
+      document.getElementById("reportContainer").innerHTML = `<div class="preview-box">✨ تم التصفير، يمكنك إنشاء تقارير جديدة.</div>`;
+      lastReportHtml = null;
+      showToast("تم تصفير العمليات");
+    }
+  }
+
+  // أحداث
+  document.getElementById("productSelect")?.addEventListener("change", updatePreviewAndTotal);
+  document.getElementById("quantityInput")?.addEventListener("input", updatePreviewAndTotal);
+  document.getElementById("registerProductionBtn")?.addEventListener("click", registerProduction);
+  document.getElementById("generateWeeklyBtn")?.addEventListener("click", generateWeeklyReport);
+  document.getElementById("printInvoiceBtn")?.addEventListener("click", printInvoice);
+  document.getElementById("resetRecordsBtn")?.addEventListener("click", resetAllRecords);
+  document.getElementById("selectAllWorkersBtn")?.addEventListener("click", () => {
+    const cbs = document.querySelectorAll("#workersChecklist .worker-checkbox");
+    const allChecked = Array.from(cbs).every(cb=>cb.checked);
+    cbs.forEach(cb=>cb.checked = !allChecked);
+  });
+
+  function switchPage(pageId) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active-page"));
+    document.getElementById(`${pageId}Page`).classList.add("active-page");
+    document.querySelectorAll(".nav-item").forEach(btn => btn.classList.remove("active"));
+    const activeNav = Array.from(document.querySelectorAll(".nav-item")).find(btn => btn.dataset.page === pageId);
+    if(activeNav) activeNav.classList.add("active");
+    if(pageId === "production") refreshProductionDeps();
+    if(pageId === "settings") renderSettings();
+  }
+  document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => switchPage(btn.dataset.page)));
+
+  function showToast(msg) { let t = document.querySelector(".toast-msg"); if(t) t.remove(); let d=document.createElement("div"); d.className="toast-msg"; d.innerText=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2500); }
+
+  loadData(); saveAll();
+  renderSettings(); refreshProductionDeps(); renderRecentOperations();
+  switchPage("production");
+</script>
+</body>
+</html>
